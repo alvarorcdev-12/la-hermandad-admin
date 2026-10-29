@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Navigate, useParams } from 'react-router';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   ChevronDown,
@@ -37,57 +36,20 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { UserFormDialog } from '@/presentation/components/user/UserFormDialog';
 import { AdminTitle } from '@/presentation/components/admin/AdminTitle';
 
-import { getUserByIdAction } from '@/actions/users/get-user-by-id.action';
-
 import { cn } from 'cn';
-import { getUserPosPinAction } from '@/actions/users/get-user-pos-pin.action';
-import { updateUserAction } from '@/actions/users/update-user.action';
+
+import { useUser } from '@/presentation/hooks/user/useUser';
 
 import type { User } from '@/domain/entities/user.entity';
 
 const ProfileUserStaffPage = () => {
   const { id } = useParams();
 
-  const queryClient = useQueryClient();
+  const { mutation, queryUser, queryUserPin } = useUser(id || '');
 
   const [showPin, setShowPin] = useState(false);
 
   const [isOpenDialog, setIsOpenDialog] = useState(false);
-
-  const {
-    data: user,
-    isLoading,
-    isError,
-  } = useQuery({
-    queryKey: ['user', { id }],
-    queryFn: () => getUserByIdAction(id || ''),
-    staleTime: 1000 * 60 * 5,
-    retry: false,
-  });
-
-  const queryUserPin = useQuery({
-    queryKey: ['user-pin', { id }],
-    queryFn: () => getUserPosPinAction(id || ''),
-    staleTime: 1000 * 60 * 5,
-    retry: false,
-  });
-
-  const mutation = useMutation({
-    mutationFn: updateUserAction,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['users'],
-        exact: false,
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['user', { id }],
-      });
-      // Invalidar POS PIN
-      queryClient.invalidateQueries({
-        queryKey: ['user-pin', { id }],
-      });
-    },
-  });
 
   const handleUpdateUser = async (
     userForm: Partial<User & { posPin: string }>,
@@ -109,17 +71,19 @@ const ProfileUserStaffPage = () => {
     });
   };
 
-  if (isError) {
+  if (queryUser.isError && queryUserPin.isError) {
     return <Navigate to="/admin/users" replace />;
   }
 
-  if (isLoading || queryUserPin.isLoading) {
+  if (queryUser.isLoading || queryUserPin.isLoading) {
     return <h1>Cargando...</h1>;
   }
 
-  if (!user) {
+  if (!queryUser.data) {
     return <Navigate to="/admin/users" replace />;
   }
+
+  const user = queryUser.data;
 
   const posPin = queryUserPin.data?.pin || '';
 
