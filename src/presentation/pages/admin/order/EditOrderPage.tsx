@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import {
   skipToken,
@@ -6,10 +7,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
+import { ChevronDown, CircleX, ClipboardPen, XIcon } from 'lucide-react';
 import { getOrderByIdAction } from '@/actions/orders/get-order-by-id.action';
 import { LoadingScreen } from '@/presentation/components/shared/LoadingScreen';
 import { AdminTitle } from '@/presentation/components/admin/AdminTitle';
-import { ChevronDown, CircleX, ClipboardPen, XIcon } from 'lucide-react';
 import { Formatter } from '@/utils/formatter';
 import { OrderItemCard } from './ui/OrderItemCard';
 import { OrderTotalsCard } from './ui/OrderTotalsCard';
@@ -17,7 +18,6 @@ import { OrderNotesCard } from './ui/OrderNotesCard';
 import { useCustomers } from '@/presentation/hooks/customers/useCustomers';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { OrderCustomerCard } from './ui/OrderCustomerCard';
-import { useState } from 'react';
 
 import type { Customer } from '@/domain/entities/customer.entity';
 import {
@@ -94,6 +94,9 @@ const EditOrderPage = () => {
   }
   const selectedCustomer = localCustomer ?? order.customer;
 
+  const canCancel =
+    order.financialStatus === 'PENDING' || order.status === 'OPEN';
+
   return (
     <>
       <div className="max-w-6xl w-full mx-auto">
@@ -123,6 +126,7 @@ const EditOrderPage = () => {
                   setIsOpenCancelDialog(true);
                 }}
                 variant="destructive"
+                disabled={!canCancel}
               >
                 <CircleX />
                 Cancelar
