@@ -16,6 +16,8 @@ interface Props {
   description?: string;
   className?: string;
   actionText?: string;
+  pending?: boolean;
+  error?: string;
   onAction: () => void;
 }
 
@@ -27,14 +29,17 @@ export const CustomConfirmDialog = ({
   actionText = 'Confirmar',
   className,
   onAction,
+  pending,
+  error,
 }: Props) => {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(open) => !pending && onOpenChange(open)}>
       <DialogContent className={className}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
+        {error && <p role="alert" className="text-destructive">{error}</p>}
         <DialogFooter>
           <DialogClose
             render={
@@ -47,6 +52,7 @@ export const CustomConfirmDialog = ({
             type="button"
             variant="destructive"
             size="sm"
+            disabled={pending}
             onClick={onAction}
           >
             {actionText}

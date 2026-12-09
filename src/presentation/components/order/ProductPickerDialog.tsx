@@ -49,7 +49,9 @@ const items = [
 interface Props {
   open: boolean;
   alreadySelectedIds: string[];
-  onAddItems: (items: CartItem[]) => void;
+  onAddItems: (items: CartItem[]) => void | Promise<boolean>;
+  pending?: boolean;
+  error?: string;
   onOpenChange: (open: boolean) => void;
 }
 
@@ -57,6 +59,8 @@ export const ProductPickerDialog = ({
   open,
   alreadySelectedIds,
   onAddItems,
+  pending,
+  error,
   onOpenChange,
 }: Props) => {
   const [status, setStatus] = useState<'ACTIVE' | 'DRAFT' | 'ARCHIVED' | null>(
@@ -96,8 +100,8 @@ export const ProductPickerDialog = ({
     });
   };
 
-  const handleAdd = () => {
-    onAddItems(selectedProducts);
+  const handleAdd = async () => {
+    if (pending || (await onAddItems(selectedProducts)) === false) return;
     onOpenChange(false);
     setSearch('');
     setStatus(null);
@@ -107,7 +111,7 @@ export const ProductPickerDialog = ({
   const products = data?.results || [];
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(open) => !pending && onOpenChange(open)}>
       <DialogContent className="sm:max-w-2xl p-0">
         <DialogHeader className="pt-4 px-4">
           <DialogTitle>Seleccionar productos</DialogTitle>
@@ -237,14 +241,16 @@ export const ProductPickerDialog = ({
             </TableBody>
           </Table>
         </div>
+        {error && <p role="alert" className="px-4 text-destructive">{error}</p>}
         <DialogFooter className="m-0">
           <div className="flex flex-1 items-center justify-between">
-            <Button variant="outline" disabled={selectedProducts.length === 0}>
+            <Button variant="outline" disabled={pending || selectedProducts.length === 0}>
               {selectedProducts.length}/500 productos seleccionados
             </Button>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
+                disabled={pending}
                 onClick={() => {
                   onOpenChange(false);
                   setSearch('');
@@ -256,7 +262,7 @@ export const ProductPickerDialog = ({
               </Button>
               <Button
                 onClick={handleAdd}
-                disabled={selectedProducts.length === 0}
+                disabled={pending || selectedProducts.length === 0}
               >
                 Agregar
               </Button>

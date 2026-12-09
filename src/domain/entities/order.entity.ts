@@ -6,9 +6,12 @@ export interface Order {
   name: string;
   itemCount: number;
   subtotalPrice: string;
+  discountAmount: string;
+  discountReason: string | null;
   totalPrice: string;
-  email: string;
-  phone: string;
+  email: string | null;
+  phone: string | null;
+  note: string | null;
   financialStatus: string;
   status: string;
   cancelledAt: Date | null;

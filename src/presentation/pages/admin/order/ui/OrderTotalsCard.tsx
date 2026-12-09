@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Formatter } from '@/utils/formatter';
 
@@ -6,67 +5,40 @@ interface Props {
   subtotalPrice: number | string;
   totalPrice: number | string;
   itemsCount: number | string;
+  discountAmount?: string;
+  discountReason?: string | null;
+  action?: React.ReactNode;
 }
 
 export const OrderTotalsCard = ({
   subtotalPrice,
   totalPrice,
   itemsCount,
-}: Props) => {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Pago</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-2 gap-3 border rounded-lg p-4">
-          {/* subtotalPrice */}
-          <div>
-            <span className="w-44 inline-block">Subtotal</span>
-            <span className="text-left">{itemsCount} artículos</span>
-          </div>
-          <span className="text-right">
-            {Formatter.currency(subtotalPrice)}
-          </span>
-          {/* Descuento? */}
-          <div>
-            <span className="w-44 inline-block text-muted-foreground">
-              {/* <span className="w-44 inline-block text-blue-600 dark:text-blue-400"> */}
-              Agregar descuento
-            </span>
-            <span className="text-left text-muted-foreground">__</span>
-          </div>
-          <span className="text-right text-muted-foreground">
-            {Formatter.currency(0)}
-          </span>
-          {/* Impuestos? */}
-          <div>
-            <span className="w-44 inline-block text-muted-foreground">
-              {/* <span className="w-44 inline-block text-blue-600 dark:text-blue-400"> */}
-              Impuesto estimado
-            </span>
-            <span className="text-left text-muted-foreground">__</span>
-          </div>
-          <span className="text-right text-muted-foreground">
-            {Formatter.currency(0)}
-          </span>
-          {/* Total */}
-          <div>
-            <span className="font-semibold">Total</span>
-          </div>
-          <span className="text-right font-semibold">
-            {Formatter.currency(totalPrice)}
-          </span>
-        </div>
-        <div className="flex items-center justify-end gap-3 mt-3">
-          <Button size="sm" variant="outline" type="button">
-            Recibo
-          </Button>
-          <Button size="sm" type="button">
-            Marcar como pagado
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
+  discountAmount = '0',
+  discountReason,
+  action,
+}: Props) => (
+  <Card>
+    <CardHeader>
+      <CardTitle>Totales</CardTitle>
+      {action}
+    </CardHeader>
+    <CardContent>
+      <dl className="grid grid-cols-2 gap-3 rounded-lg border p-4">
+        <dt>Subtotal · {itemsCount} unidades</dt>
+        <dd className="text-right">{Formatter.currency(subtotalPrice)}</dd>
+        <dt>
+          Descuento
+          {discountReason && (
+            <p className="text-sm text-muted-foreground">{discountReason}</p>
+          )}
+        </dt>
+        <dd className="text-right">{Formatter.currency(discountAmount)}</dd>
+        <dt className="font-semibold">Total</dt>
+        <dd className="text-right font-semibold">
+          {Formatter.currency(totalPrice)}
+        </dd>
+      </dl>
+    </CardContent>
+  </Card>
+);

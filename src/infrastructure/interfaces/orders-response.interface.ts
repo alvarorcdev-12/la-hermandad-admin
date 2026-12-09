@@ -18,17 +18,20 @@ export interface OrderDB {
   name: string;
   itemCount: number;
   subtotalPrice: string;
+  discountAmount: string;
+  discountReason: string | null;
   totalPrice: string;
-  email: string;
-  phone: string;
+  email: string | null;
+  phone: string | null;
+  note: string | null;
   financialStatus: string;
   status: string;
-  cancelledAt: Date | null;
+  cancelledAt: string | null;
   cancelReason: string | null;
-  closedAt: Date | null;
-  paidAt: Date | null;
-  createdAt: Date;
-  updateAt: Date;
+  closedAt: string | null;
+  paidAt: string | null;
+  createdAt: string;
+  updateAt: string;
   items: Item[];
   customer: Customer | null;
 }
@@ -37,12 +40,12 @@ export interface Customer {
   id: string;
   storeId: string;
   firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
   note: string | null;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Item {
