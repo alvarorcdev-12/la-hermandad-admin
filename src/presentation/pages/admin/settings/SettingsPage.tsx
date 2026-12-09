@@ -1,4 +1,4 @@
-import { Save, Lock, Upload, Settings, Store, Phone } from 'lucide-react';
+import { Save, Lock, Settings, Store, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,8 +11,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+
 import { PasswordInput } from '@/components/auth/password-input';
 import {
   Field,
@@ -30,6 +29,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { AdminTitle } from '@/presentation/components/admin/AdminTitle';
+import { ProfileContent } from '@/presentation/components/settings/ProfileContent';
+import { Badge } from '@/components/ui/badge';
 
 export const SettingsPage = () => {
   return (
@@ -167,70 +168,7 @@ export const SettingsPage = () => {
 
           {/* ProfileContent */}
           <TabsContent value="profile" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Información del perfil</CardTitle>
-                <CardDescription>
-                  Actualiza tu información personal y la configuración de tu
-                  perfil.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <FieldGroup>
-                  <div className="flex items-center gap-6">
-                    <Avatar className="w-20 h-20">
-                      <AvatarImage src="/placeholder.svg?height=80&width=80" />
-                      <AvatarFallback className="text-lg">AE</AvatarFallback>
-                    </Avatar>
-                    <div className="space-y-2">
-                      <Button
-                        variant="outline"
-                        className="gap-2 bg-transparent"
-                      >
-                        <Upload className="size-4" />
-                        Subir foto
-                      </Button>
-                      <p className="text-sm text-neutral-600">
-                        JPG, PNG or GIF. Max size 2MB.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Field>
-                      <Label htmlFor="firstName">Nombre</Label>
-                      <Input id="firstName" defaultValue="Alex" />
-                    </Field>
-                    <Field>
-                      <Label htmlFor="lastName">Apellido</Label>
-                      <Input id="lastName" defaultValue="Evans" />
-                    </Field>
-                  </div>
-                  <Field>
-                    <Label htmlFor="email">Correo electrónico</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      defaultValue="alex@company.com"
-                    />
-                  </Field>
-                  <Field>
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      defaultValue="+1 (555) 123-4567"
-                    />
-                  </Field>
-                </FieldGroup>
-
-                <Field orientation="horizontal" className="justify-end">
-                  <Button>
-                    <Save className="size-4" />
-                    Guardar cambios
-                  </Button>
-                </Field>
-              </CardContent>
-            </Card>
+            <ProfileContent />
           </TabsContent>
 
           {/* SecurityContent */}

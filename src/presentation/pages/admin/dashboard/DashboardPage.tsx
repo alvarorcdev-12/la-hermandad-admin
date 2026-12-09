@@ -53,7 +53,7 @@ import { useProducts } from '@/presentation/hooks/products/useProducts';
 
 import { Formatter } from '@/utils/formatter';
 import { getRangeLabel } from '@/utils/get-range-label';
-import { mapDateRangeToApiParams } from '@/utils/date-filters';
+import { mapDateRangeToApiParams, ORDER_TIME_ZONE } from '@/utils/date-filters';
 
 import type { DateRange } from 'react-day-picker';
 
@@ -122,6 +122,7 @@ const DashboardPage = () => {
             />
             <PopoverContent className="w-auto p-0" align="end">
               <Calendar
+                timeZone={ORDER_TIME_ZONE}
                 mode="range"
                 defaultMonth={date?.from}
                 selected={date}
@@ -146,11 +147,10 @@ const DashboardPage = () => {
 
       {/* Grid de KPIs Estadísticos */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* KPI 1: Total Ventas / Ingresos */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <span className="text-xs font-medium text-muted-foreground">
-              Ventas Totales
+              Importe de pedidos
             </span>
             <div className="size-8 rounded-lg bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center justify-center">
               <CircleDollarSign className="size-4" />
@@ -168,7 +168,7 @@ const DashboardPage = () => {
                   {Formatter.currency(stats?.sales || '0')}
                 </p>
                 <p className="text-[11px] text-muted-foreground">
-                  Facturación en el período
+                  Pedidos creados en el período
                 </p>
               </>
             )}

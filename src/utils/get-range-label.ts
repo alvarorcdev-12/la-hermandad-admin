@@ -1,5 +1,6 @@
-import { isToday, isYesterday, isSameDay, subDays, format } from 'date-fns';
-import type { DateRange } from 'react-day-picker';
+import { isSameDay, subDays, format } from 'date-fns';
+import { ORDER_TIME_ZONE } from './date-filters';
+import { TZDate, type DateRange } from 'react-day-picker';
 
 export const getRangeLabel = (range: DateRange | undefined): string => {
   // Si no hay rango seleccionado, por defecto mostramos "Hoy"
@@ -10,26 +11,28 @@ export const getRangeLabel = (range: DateRange | undefined): string => {
   const { from, to } = range;
   // Si el usuario solo selecciona un día, 'to' será undefined. Lo igualamos a 'from'.
   const end = to || from;
+  const today = TZDate.tz(ORDER_TIME_ZONE);
+  const yesterday = subDays(today, 1);
 
   // 1. Si es exactamente el día de hoy
-  if (isToday(from) && isToday(end)) {
+  if (isSameDay(today, from) && isSameDay(today, end)) {
     return 'Hoy';
   }
 
   // 2. Si es exactamente el día de ayer
-  if (isYesterday(from) && isYesterday(end)) {
+  if (isSameDay(yesterday, from) && isSameDay(yesterday, end)) {
     return 'Ayer';
   }
 
   // 3. Si el rango abarca los últimos 7 días (incluyendo hoy)
-  const sevenDaysAgo = subDays(new Date(), 6);
-  if (isSameDay(from, sevenDaysAgo) && isToday(end)) {
+  const sevenDaysAgo = subDays(today, 6);
+  if (isSameDay(from, sevenDaysAgo) && isSameDay(today, end)) {
     return 'Últimos 7 días';
   }
 
   // 4. Si el rango abarca los últimos 30 días (incluyendo hoy)
-  const thirtyDaysAgo = subDays(new Date(), 29);
-  if (isSameDay(from, thirtyDaysAgo) && isToday(end)) {
+  const thirtyDaysAgo = subDays(today, 29);
+  if (isSameDay(from, thirtyDaysAgo) && isSameDay(today, end)) {
     return 'Últimos 30 días';
   }
 

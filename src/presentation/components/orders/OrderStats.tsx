@@ -11,6 +11,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 
 import { Formatter } from '@/utils/formatter';
+import { ORDER_TIME_ZONE } from '@/utils/date-filters';
 import { getRangeLabel } from '@/utils/get-range-label';
 
 import type { OrdersStats } from '@/domain/entities/orders-stats.entity';
@@ -46,6 +47,7 @@ export const OrderStats = ({ date, stats, isLoading, onDateChange }: Props) => {
               />
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
+                  timeZone={ORDER_TIME_ZONE}
                   mode="range"
                   defaultMonth={date?.from}
                   selected={date}
@@ -94,7 +96,7 @@ export const OrderStats = ({ date, stats, isLoading, onDateChange }: Props) => {
             ) : (
               <>
                 <p className="font-medium text-sm underline decoration-dashed underline-offset-4">
-                  Ventas
+                  Importe de pedidos
                 </p>
                 <p className="font-medium text-sm mt-2">
                   {Formatter.currency(stats.sales || '0')}

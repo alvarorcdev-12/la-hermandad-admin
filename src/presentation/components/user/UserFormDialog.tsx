@@ -110,7 +110,6 @@ export const UserFormDialog = ({
             </Field>
           </FieldGroup>
           <DialogFooter>
-            {/* <DialogClose render={} /> */}
             <Button
               type="button"
               variant="outline"

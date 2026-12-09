@@ -1,4 +1,7 @@
+import { format } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
+
+export const ORDER_TIME_ZONE = 'America/La_Paz';
 
 export interface ApiDateRange {
   startDate?: string;
@@ -6,24 +9,10 @@ export interface ApiDateRange {
 }
 
 export const mapDateRangeToApiParams = (range?: DateRange): ApiDateRange => {
-  if (!range || !range.from) {
-    // Si no hay rango, devolvemos un objeto vacío.
-    // Tu backend ya sabe que si llega vacío, debe usar "Hoy" por defecto.
-    return {};
-  }
-
-  // 1. Fecha de inicio (00:00:00.000)
-  const startDate = new Date(range.from);
-  startDate.setHours(0, 0, 0, 0);
-
-  // 2. Fecha de fin (23:59:59.999)
-  // Si el usuario solo selecciona un día (from sin to), usamos 'from' como fin
-  const endDateRaw = range.to || range.from;
-  const endDate = new Date(endDateRaw);
-  endDate.setHours(23, 59, 59, 999);
+  if (!range?.from) return {};
 
   return {
-    startDate: startDate.toISOString(),
-    endDate: endDate.toISOString(),
+    startDate: format(range.from, 'yyyy-MM-dd'),
+    endDate: format(range.to ?? range.from, 'yyyy-MM-dd'),
   };
 };

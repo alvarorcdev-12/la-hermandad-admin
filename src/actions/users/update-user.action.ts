@@ -28,7 +28,7 @@ const cleanBody = (userForm: Partial<User & { posPin: string }>) => {
     id,
     ...rest,
     email: rest.email ? rest.email : null,
-    posPin,
+    ...(posPin && { posPin }),
     phone: phoneTransform,
   };
 };
