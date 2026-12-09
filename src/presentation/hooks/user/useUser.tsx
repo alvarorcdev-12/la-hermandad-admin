@@ -37,6 +37,7 @@ export const useUser = (id: string) => {
   });
 
   return {
+    queryClient,
     queryUser,
     queryUserPin,
     mutation,

@@ -4,6 +4,7 @@ import { Navigate, useParams } from 'react-router';
 import {
   ChevronDown,
   CirclePause,
+  CirclePlay,
   Eye,
   EyeOff,
   Pencil,
@@ -40,16 +41,35 @@ import { cn } from 'cn';
 
 import { useUser } from '@/presentation/hooks/user/useUser';
 
+import { changeStatusAction } from '@/actions/users/change-status.action';
+import { CustomConfirmDialog } from '@/presentation/components/shared/CustomConfirmDialog';
+
 import type { User } from '@/domain/entities/user.entity';
+
+const getDialogConfirm = (
+  user: User,
+): { title: string; description: string } => {
+  return user.isActive
+    ? {
+        title: `¿Estas seguro de desactivar a ${user.name}`,
+        description: 'El usuario desactivo, ya no tendrá ningún acceso',
+      }
+    : {
+        title: `¿Estas seguro de reactivar a ${user.name}`,
+        description: '',
+      };
+};
 
 const ProfileUserStaffPage = () => {
   const { id } = useParams();
 
-  const { mutation, queryUser, queryUserPin } = useUser(id || '');
+  const { mutation, queryUser, queryUserPin, queryClient } = useUser(id || '');
 
   const [showPin, setShowPin] = useState(false);
 
   const [isOpenDialog, setIsOpenDialog] = useState(false);
+
+  const [isOpenConfirm, setIsOpenConfirm] = useState(false);
 
   const handleUpdateUser = async (
     userForm: Partial<User & { posPin: string }>,
@@ -69,6 +89,32 @@ const ProfileUserStaffPage = () => {
         });
       },
     });
+  };
+
+  const handleChangeStatus = async () => {
+    try {
+      const user = await changeStatusAction(id || '');
+
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['user', { id }] });
+      queryClient.setQueryData(['user', { id }], user);
+
+      toast.add({
+        type: 'success',
+        title: `Usuario ${user.isActive ? 'Activado' : 'Desactivado'}`,
+      });
+
+      setIsOpenConfirm(false);
+    } catch (error) {
+      console.log({ error });
+
+      toast.add({
+        type: 'error',
+        title: 'Ocurrió un error',
+      });
+    }
+
+    setIsOpenConfirm(false);
   };
 
   if (queryUser.isError && queryUserPin.isError) {
@@ -117,9 +163,22 @@ const ProfileUserStaffPage = () => {
               }
             />
             <DropdownMenuContent className="w-auto p-1" align="center">
-              <DropdownMenuItem onClick={() => {}}>
-                <CirclePause />
-                Suspender
+              <DropdownMenuItem
+                onClick={() => {
+                  setIsOpenConfirm(true);
+                }}
+              >
+                {user.isActive ? (
+                  <>
+                    <CirclePause />
+                    Desactivar
+                  </>
+                ) : (
+                  <>
+                    <CirclePlay />
+                    Activar
+                  </>
+                )}
               </DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onClick={() => {}}>
                 <Trash /> Eliminar
@@ -199,6 +258,15 @@ const ProfileUserStaffPage = () => {
         posPin={posPin}
         onOpenChange={setIsOpenDialog}
         onSubmit={handleUpdateUser}
+      />
+
+      <CustomConfirmDialog
+        className="sm:max-w-xl"
+        open={isOpenConfirm}
+        onOpenChange={setIsOpenConfirm}
+        title={getDialogConfirm(user).title}
+        description={getDialogConfirm(user).description}
+        onAction={handleChangeStatus}
       />
     </>
   );
