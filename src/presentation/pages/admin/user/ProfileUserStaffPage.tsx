@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   Pencil,
-  Trash,
   UserShield,
 } from 'lucide-react';
 
@@ -76,6 +75,10 @@ const ProfileUserStaffPage = () => {
   ) => {
     await mutation.mutateAsync(userForm, {
       onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['users'] });
+        queryClient.invalidateQueries({ queryKey: ['user', { id }] });
+        queryClient.setQueryData(['user', { id }], user);
+
         setIsOpenDialog(false);
         toast.add({
           type: 'success',
@@ -179,9 +182,6 @@ const ProfileUserStaffPage = () => {
                     Activar
                   </>
                 )}
-              </DropdownMenuItem>
-              <DropdownMenuItem variant="destructive" onClick={() => {}}>
-                <Trash /> Eliminar
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

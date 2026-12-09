@@ -16,6 +16,7 @@ import { PasswordInput } from '@/components/auth/password-input';
 import { generatePosPinAction } from '@/actions/users/generate-pos-pin.action';
 
 import type { User } from '@/domain/entities/user.entity';
+import { useEffect } from 'react';
 
 interface Props {
   className?: string;
@@ -48,6 +49,13 @@ export const UserFormDialog = ({
     const { pin } = await generatePosPinAction();
     setValue('posPin', pin);
   };
+
+  useEffect(() => {
+    reset({
+      ...user,
+      posPin,
+    });
+  }, [user, posPin, reset, open]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
