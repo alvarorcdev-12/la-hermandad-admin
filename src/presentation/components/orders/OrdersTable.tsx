@@ -39,9 +39,6 @@ export const OrdersTable = ({ orders }: Props) => {
           </TableHead>
           <TableHead className="text-muted-foreground">Estado</TableHead>
           <TableHead className="text-muted-foreground">Items</TableHead>
-          <TableHead className="text-muted-foreground">
-            Método de pago
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -77,9 +74,6 @@ export const OrdersTable = ({ orders }: Props) => {
             </TableCell>
             <TableCell>
               <span>{order.itemCount} Items</span>
-            </TableCell>
-            <TableCell>
-              <span>{'QR'}</span>
             </TableCell>
           </TableRow>
         ))}

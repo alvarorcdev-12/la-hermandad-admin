@@ -1,4 +1,4 @@
-import { Circle, CircleDollarSign, CircleOff } from 'lucide-react';
+import { Circle, CircleDollarSign, CircleOff, CircleX } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -31,6 +31,13 @@ const getStatusConfig = (
         color:
           'text-neutral-800 bg-neutral-200 dark:text-neutral-200 dark:bg-muted',
         Icon: <Circle data-icon="inline-start" />,
+      };
+    case 'VOIDED':
+      return {
+        label: 'Devuelto',
+        color:
+          'text-yellow-800 bg-yellow-200 dark:text-yellow-200 dark:bg-yellow-800/40',
+        Icon: <CircleX data-icon="inline-start" />,
       };
     default:
       return {
