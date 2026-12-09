@@ -1,4 +1,4 @@
-import { Save, Lock, Settings, Store, Phone } from 'lucide-react';
+import { Save, Settings, Store, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -9,17 +9,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
-import { PasswordInput } from '@/components/auth/password-input';
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '@/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import {
   Table,
   TableBody,
@@ -31,6 +22,7 @@ import {
 import { AdminTitle } from '@/presentation/components/admin/AdminTitle';
 import { ProfileContent } from '@/presentation/components/settings/ProfileContent';
 import { Badge } from '@/components/ui/badge';
+import { SecurityPassContent } from '@/presentation/components/settings/SecurityPassContent';
 
 export const SettingsPage = () => {
   return (
@@ -173,50 +165,7 @@ export const SettingsPage = () => {
 
           {/* SecurityContent */}
           <TabsContent value="security" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Configuración de seguridad</CardTitle>
-                <CardDescription>
-                  Administra la seguridad y autenticación de tu cuenta.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <FieldSet>
-                  <FieldLegend>Contraseña</FieldLegend>
-                  <FieldGroup>
-                    <Field>
-                      <Label htmlFor="currentPassword">Contraseña actual</Label>
-                      <PasswordInput
-                        id="currentPassword"
-                        placeholder="Contraseña actual"
-                      />
-                    </Field>
-                    <Field>
-                      <Label htmlFor="newPassword">Nueva contraseña</Label>
-                      <PasswordInput
-                        id="newPassword"
-                        placeholder="Nueva contraseña"
-                      />
-                    </Field>
-                    <Field>
-                      <Label htmlFor="confirmPassword">
-                        Confirmar nueva contraseña
-                      </Label>
-                      <PasswordInput
-                        id="confirmPassword"
-                        placeholder="Confirmar nueva contraseña"
-                      />
-                    </Field>
-                    <Field orientation="horizontal" className="justify-end">
-                      <Button>
-                        <Lock className="size-4" />
-                        Actualizar contraseña
-                      </Button>
-                    </Field>
-                  </FieldGroup>
-                </FieldSet>
-              </CardContent>
-            </Card>
+            <SecurityPassContent />
           </TabsContent>
         </Tabs>
       </div>

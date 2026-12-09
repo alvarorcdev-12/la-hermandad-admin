@@ -12,9 +12,9 @@ import { ProfileForm } from '../profile/ProfileForm';
 
 import { getProfileMeAction } from '@/actions/profile/get-profile-me.action';
 import { getMyPosPinAction } from '@/actions/profile/get-my-pos-pin.action';
+import { updateProfileAction } from '@/actions/profile/update-profile.action';
 
 import type { User } from '@/domain/entities/user.entity';
-import { updateProfileAction } from '@/actions/profile/update-profile.action';
 
 export const ProfileContent = () => {
   const {
