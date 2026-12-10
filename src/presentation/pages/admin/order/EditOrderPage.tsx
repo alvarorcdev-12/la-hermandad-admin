@@ -264,7 +264,13 @@ function OrderDetail({ id }: { id: string }) {
           />
         </div>
         <div className="md:col-span-4 space-y-5">
-          <OrderNotesCard note={order.note} setNote={() => {}} />
+          <OrderNotesCard
+            note={order.note}
+            editable={editable}
+            disabled={busy || operation !== null}
+            error={operation === null ? error : ''}
+            setNote={(note) => save({ type: 'update', changes: { note: note || null } })}
+          />
           <Card>
             <CardHeader>
               <CardTitle>Datos del pedido</CardTitle>
@@ -317,12 +323,6 @@ function OrderDetail({ id }: { id: string }) {
                   <p className="font-medium">Teléfono</p>
                   <p className="text-blue-600 dark:text-blue-400">
                     {order.phone || 'Sin teléfono'}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-medium">Nota</p>
-                  <p className="whitespace-pre-wrap text-muted-foreground">
-                    {order.note || 'Sin nota'}
                   </p>
                 </div>
               </div>

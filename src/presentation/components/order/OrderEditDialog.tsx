@@ -10,7 +10,6 @@ import {
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import {
   NativeSelect,
   NativeSelectOption,
@@ -74,7 +73,6 @@ export function OrderEditDialog({
       customerId: original.customer?.id ?? '',
       email: original.email ?? '',
       phone: original.phone ?? '',
-      note: original.note ?? '',
       discountAmount: original.discountAmount,
       discountReason: original.discountReason ?? '',
       quantity: form.type === 'quantity' ? String(form.item.quantity) : '',
@@ -98,7 +96,7 @@ export function OrderEditDialog({
     }
     const changes: UpdateOrderPayload = {};
     if (form.type === 'data') {
-      for (const key of ['customerId', 'email', 'phone', 'note'] as const) {
+      for (const key of ['customerId', 'email', 'phone'] as const) {
         if (dirtyFields[key]) changes[key] = values[key].trim() || null;
       }
     } else {
@@ -142,10 +140,6 @@ export function OrderEditDialog({
                     maxLength={50}
                     {...register('phone')}
                   />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="note">Nota</FieldLabel>
-                  <Textarea id="note" {...register('note')} />
                 </Field>
               </>
             )}
