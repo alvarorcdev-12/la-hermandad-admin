@@ -18,6 +18,7 @@ import { LoadingScreen } from '@/presentation/components/shared/LoadingScreen';
 import { useCustomer } from '@/presentation/hooks/customer/useCustomer';
 
 import type { Customer } from '@/domain/entities/customer.entity';
+import { deleteCustomerAction } from '@/actions/customers/delete-customer.action';
 
 const CustomerPage = () => {
   const { id } = useParams();
@@ -50,6 +51,28 @@ const CustomerPage = () => {
         });
       },
     });
+  };
+
+  const handleDeleteCustomer = async () => {
+    if (!customer) return;
+    try {
+      const isDeleted = await deleteCustomerAction(customer.id);
+
+      if (isDeleted) {
+        toast.add({
+          type: 'success',
+          title: 'Cliente eliminado',
+        });
+        navigate('/admin/customers', { replace: true });
+      }
+    } catch (error) {
+      console.log({ error });
+
+      toast.add({
+        type: 'error',
+        title: 'Error al eliminar el cliente',
+      });
+    }
   };
 
   if (isError) {
@@ -90,6 +113,7 @@ const CustomerPage = () => {
                   onClick={() => {
                     setOpenDialog(true);
                   }}
+                  disabled={!customer.canDelete}
                 >
                   <Trash /> Eliminar cliente
                 </DropdownMenuItem>
@@ -111,7 +135,7 @@ const CustomerPage = () => {
         onOpenChange={setOpenDialog}
         title={`¿Eliminar ${customer.displayName}?`}
         description={`Si eliminas ${customer.displayName}, esto no se puede deshacer.`}
-        onAction={() => {}}
+        onAction={handleDeleteCustomer}
         actionText="Eliminar cliente"
       />
     </>
