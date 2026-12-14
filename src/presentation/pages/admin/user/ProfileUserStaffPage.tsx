@@ -156,35 +156,37 @@ const ProfileUserStaffPage = () => {
               {user.isActive ? 'Activo' : 'Inactivo'}
             </Badge>
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="outline" size="sm">
-                  Acciones
-                  <ChevronDown />
-                </Button>
-              }
-            />
-            <DropdownMenuContent className="w-auto p-1" align="center">
-              <DropdownMenuItem
-                onClick={() => {
-                  setIsOpenConfirm(true);
-                }}
-              >
-                {user.isActive ? (
-                  <>
-                    <CirclePause />
-                    Desactivar
-                  </>
-                ) : (
-                  <>
-                    <CirclePlay />
-                    Activar
-                  </>
-                )}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {user.role === 'CASHIER' && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button variant="outline" size="sm">
+                    Acciones
+                    <ChevronDown />
+                  </Button>
+                }
+              />
+              <DropdownMenuContent className="w-auto p-1" align="center">
+                <DropdownMenuItem
+                  onClick={() => {
+                    setIsOpenConfirm(true);
+                  }}
+                >
+                  {user.isActive ? (
+                    <>
+                      <CirclePause />
+                      Desactivar
+                    </>
+                  ) : (
+                    <>
+                      <CirclePlay />
+                      Activar
+                    </>
+                  )}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
         <div className="mt-4">
           <div className="space-y-5">
@@ -241,8 +243,13 @@ const ProfileUserStaffPage = () => {
                 </FieldSet>
                 <FieldGroup>
                   <Field>
-                    <NativeSelect>
-                      <NativeSelectOption>Cajero</NativeSelectOption>
+                    <NativeSelect defaultValue={user.role} disabled>
+                      <NativeSelectOption value="CASHIER">
+                        Cajero
+                      </NativeSelectOption>
+                      <NativeSelectOption value="OWNER">
+                        Propietario
+                      </NativeSelectOption>
                     </NativeSelect>
                   </Field>
                 </FieldGroup>

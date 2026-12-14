@@ -7,8 +7,10 @@ import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/auth/password-input';
 
-import type { User } from '@/domain/entities/user.entity';
 import { generatePosPinAction } from '@/actions/users/generate-pos-pin.action';
+import { emailPattern, posPinPattern } from '@/utils/form-pattern';
+
+import type { User } from '@/domain/entities/user.entity';
 
 interface FormInputs extends User {
   posPin?: string;
@@ -97,10 +99,7 @@ export const ProfileForm = ({ user, posPin, onSubmit }: Props) => {
             type="email"
             {...register('email', {
               required: 'El correo electrónico es obligatorio',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'El correo electrónico debe ser válido',
-              },
+              pattern: emailPattern,
             })}
             aria-invalid={!!errors.email}
           />
@@ -128,7 +127,9 @@ export const ProfileForm = ({ user, posPin, onSubmit }: Props) => {
           <FieldLabel>PIN de Punto de Venta</FieldLabel>
           <div className="flex items-center gap-2">
             <PasswordInput
-              {...register('posPin')}
+              {...register('posPin', {
+                pattern: posPinPattern,
+              })}
               aria-invalid={!!errors.posPin}
             />
             {errors.posPin && (

@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { Clipboard, RotateCw } from 'lucide-react';
+import { RotateCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -16,7 +17,7 @@ import { PasswordInput } from '@/components/auth/password-input';
 import { generatePosPinAction } from '@/actions/users/generate-pos-pin.action';
 
 import type { User } from '@/domain/entities/user.entity';
-import { useEffect } from 'react';
+import { emailPattern, posPinPattern } from '@/utils/form-pattern';
 
 interface Props {
   className?: string;
@@ -41,8 +42,15 @@ export const UserFormDialog = ({
   onOpenChange,
   onSubmit,
 }: Props) => {
-  const { register, reset, setValue, handleSubmit } = useForm<FormInputs>({
+  const {
+    register,
+    reset,
+    formState: { errors },
+    setValue,
+    handleSubmit,
+  } = useForm<FormInputs>({
     defaultValues: { ...user, posPin },
+    mode: 'onChange',
   });
 
   const onGeneratePosPin = async () => {
@@ -69,11 +77,17 @@ export const UserFormDialog = ({
               <Field>
                 <FieldLabel>Nombre</FieldLabel>
                 <Input
+                  aria-invalid={!!errors.firstName}
                   type="text"
                   {...register('firstName', {
                     required: 'El nombre es requerido',
                   })}
                 />
+                {errors.firstName && (
+                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                    {errors.firstName.message}
+                  </p>
+                )}
               </Field>
               <Field>
                 <FieldLabel>Apellido</FieldLabel>
@@ -82,39 +96,65 @@ export const UserFormDialog = ({
                   {...register('lastName', {
                     required: 'El apellido es requerido',
                   })}
+                  aria-invalid={!!errors.lastName}
                 />
+                {errors.lastName && (
+                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                    {errors.lastName.message}
+                  </p>
+                )}
               </Field>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Field>
                 <FieldLabel>Correo electrónico (opcional)</FieldLabel>
-                <Input type="text" {...register('email')} />
+                <Input
+                  type="text"
+                  {...register('email', {
+                    pattern: emailPattern,
+                  })}
+                  aria-invalid={!!errors.email}
+                />
+                {errors.email && (
+                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                    {errors.email.message}
+                  </p>
+                )}
               </Field>
               <Field>
                 <FieldLabel>Numero de teléfono (opcional)</FieldLabel>
                 <Input type="text" {...register('phone')} />
+                {errors.phone && (
+                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                    {errors.phone.message}
+                  </p>
+                )}
               </Field>
             </div>
             <Field>
               <FieldLabel>PIN de Punto de Venta</FieldLabel>
               <div className="flex items-center gap-2">
                 <PasswordInput
-                  {...register('posPin', { required: 'El PIN es requerido' })}
+                  {...register('posPin', {
+                    required: 'El PIN es requerido',
+                    pattern: posPinPattern,
+                  })}
+                  aria-invalid={!!errors.posPin}
                 />
-                <div className="flex items-center gap-1">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="outline"
-                    onClick={onGeneratePosPin}
-                  >
-                    <RotateCw />
-                  </Button>
-                  <Button type="button" size="icon" variant="outline">
-                    <Clipboard />
-                  </Button>
-                </div>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="outline"
+                  onClick={onGeneratePosPin}
+                >
+                  <RotateCw />
+                </Button>
               </div>
+              {errors.posPin && (
+                <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                  {errors.posPin.message}
+                </p>
+              )}
             </Field>
           </FieldGroup>
           <DialogFooter>
