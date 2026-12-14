@@ -16,8 +16,14 @@ import { PasswordInput } from '@/components/auth/password-input';
 
 import { generatePosPinAction } from '@/actions/users/generate-pos-pin.action';
 
-import type { User } from '@/domain/entities/user.entity';
 import { emailPattern, posPinPattern } from '@/utils/form-pattern';
+
+import type { User } from '@/domain/entities/user.entity';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 interface Props {
   className?: string;
@@ -141,14 +147,23 @@ export const UserFormDialog = ({
                   })}
                   aria-invalid={!!errors.posPin}
                 />
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="outline"
-                  onClick={onGeneratePosPin}
-                >
-                  <RotateCw />
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="outline"
+                        onClick={onGeneratePosPin}
+                      >
+                        <RotateCw />
+                      </Button>
+                    }
+                  />
+                  <TooltipContent>
+                    <p>Generar nuevo PIN</p>
+                  </TooltipContent>
+                </Tooltip>
               </div>
               {errors.posPin && (
                 <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">

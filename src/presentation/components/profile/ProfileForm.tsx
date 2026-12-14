@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 
-import { Upload, Save, RotateCw, Clipboard } from 'lucide-react';
+import { Upload, Save, RotateCw } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -11,6 +11,12 @@ import { generatePosPinAction } from '@/actions/users/generate-pos-pin.action';
 import { emailPattern, posPinPattern } from '@/utils/form-pattern';
 
 import type { User } from '@/domain/entities/user.entity';
+import { toast } from '@/components/ui/toast';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 interface FormInputs extends User {
   posPin?: string;
@@ -38,6 +44,10 @@ export const ProfileForm = ({ user, posPin, onSubmit }: Props) => {
   const onGeneratePosPin = async () => {
     const { pin } = await generatePosPinAction();
     setValue('posPin', pin);
+    toast.add({
+      title: 'PIN generado',
+      type: 'success',
+    });
   };
 
   return (
@@ -138,17 +148,23 @@ export const ProfileForm = ({ user, posPin, onSubmit }: Props) => {
               </p>
             )}
             <div className="flex items-center gap-1">
-              <Button
-                type="button"
-                size="icon"
-                variant="outline"
-                onClick={onGeneratePosPin}
-              >
-                <RotateCw />
-              </Button>
-              <Button type="button" size="icon" variant="outline">
-                <Clipboard />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="outline"
+                      onClick={onGeneratePosPin}
+                    >
+                      <RotateCw />
+                    </Button>
+                  }
+                />
+                <TooltipContent>
+                  <p>Generar nuevo PIN</p>
+                </TooltipContent>
+              </Tooltip>
             </div>
           </div>
         </Field>
