@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useForm, useWatch } from 'react-hook-form';
 import { AlertCircle, CircleX } from 'lucide-react';
+import Cookies from 'js-cookie';
 
 import { PasswordInput } from '@/components/auth/password-input';
 import { Button } from '@/components/ui/button';
@@ -49,6 +50,14 @@ const LoginPage = () => {
   const onSubmit = async (data: FormInputs) => {
     setIsLoading(true);
 
+    const isRemember = data.remember;
+
+    if (isRemember) {
+      Cookies.set('remember_email', data.email, { expires: 30 });
+    } else {
+      Cookies.remove('remember_email');
+    }
+
     const ok = await login(data.email, data.password);
 
     if (ok) {
@@ -63,6 +72,14 @@ const LoginPage = () => {
       setIsShowCredentialError(false);
     }, 2000);
   };
+
+  useEffect(() => {
+    const rememberEmail = Cookies.get('remember_email');
+    if (rememberEmail) {
+      setValue('email', rememberEmail);
+      setValue('remember', true);
+    }
+  });
 
   return (
     <div className="space-y-6">

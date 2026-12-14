@@ -4,7 +4,6 @@ import { Logo } from '../components/shared/Logo';
 
 const systemStats = [
   { value: 'En tiempo real', label: 'Reporte de ganancias' },
-  { value: 'Multi-sucursal', label: 'Control centralizado' },
   { value: '100%', label: 'Sincronización móvil' },
 ];
 
@@ -47,7 +46,13 @@ const AuthLayout = () => {
                 </h1>
 
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Plataforma web oficial para la administración de <span className="text-foreground font-semibold">La Hermandad</span>. Gestiona productos, categorías, clientes y sucursales, y supervisa las ganancias en tiempo real generadas desde la aplicación móvil de caja.
+                  Plataforma web oficial para la administración de{' '}
+                  <span className="text-foreground font-semibold">
+                    La Hermandad
+                  </span>
+                  . Gestiona productos, categorías, clientes y sucursales, y
+                  supervisa las ganancias en tiempo real generadas desde la
+                  aplicación móvil de caja.
                 </p>
               </div>
 
