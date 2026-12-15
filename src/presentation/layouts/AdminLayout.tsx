@@ -7,7 +7,7 @@ const AdminLayout = () => {
   return (
     <div className="flex h-screen">
       <Sidebar />
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col min-w-0">
         <header className="h-16 ">
           <TopNav />
         </header>

@@ -22,13 +22,26 @@ export const Sidebar = () => {
 
   return (
     <>
-      <Button
-        variant="ghost"
-        className="lg:hidden fixed top-4 left-4 z-70"
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-      >
-        <Menu className="size-5 text-neutral-600 dark:text-neutral-300" />
-      </Button>
+      {!isMobileMenuOpen && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Abrir menú de navegación"
+          className="lg:hidden fixed top-4 left-3 z-30"
+          onClick={() => setIsMobileMenuOpen(true)}
+        >
+          <Menu className="size-5 text-neutral-600 dark:text-neutral-300" />
+        </Button>
+      )}
+
+      {isMobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       <nav
         className={`
                 fixed inset-y-0 left-0 z-50 w-64 bg-background transform transition-transform duration-200 ease-in-out
@@ -38,7 +51,7 @@ export const Sidebar = () => {
       >
         <div className="h-full flex flex-col">
           <div className="h-16 px-6 flex items-center border-b">
-            <Logo size="sm" to="/" />
+            <Logo size="sm" to="/admin" />
           </div>
 
           <div className="flex-1 overflow-y-auto py-4 px-4">
@@ -82,10 +95,19 @@ export const Sidebar = () => {
                   >
                     Clientes
                   </NavItem>
-                  <div className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Grupo
-                  </div>
-                  <NavItem to="/admin/users" Icon={UserShield}>
+                </div>
+              </div>
+
+              <div>
+                <div className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Grupo
+                </div>
+                <div className="space-y-1">
+                  <NavItem
+                    to="/admin/users"
+                    Icon={UserShield}
+                    onNavigation={handleNavigation}
+                  >
                     Usuarios
                   </NavItem>
                 </div>
@@ -106,13 +128,6 @@ export const Sidebar = () => {
           </div>
         </div>
       </nav>
-
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-65 lg:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
     </>
   );
 };

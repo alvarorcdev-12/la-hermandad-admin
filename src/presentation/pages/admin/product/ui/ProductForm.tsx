@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { AlertCircle, CloudUpload, Save, XIcon } from 'lucide-react';
+import { AlertCircle, Save, XIcon } from 'lucide-react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -97,7 +97,7 @@ export const ProductForm = ({
                     aria-invalid={!!errors.description}
                   ></Textarea>
                 </Field>
-                <Field>
+                {/* <Field>
                   <FieldLabel>Media</FieldLabel>
                   <div className="border border-dashed flex flex-col items-center justify-center gap-4 rounded-xl p-6 text-balance bg-transparent dark:bg-input/30 hover:bg-muted/40 dark:hover:bg-input/20">
                     <div className="flex max-w-sm flex-col items-center gap-2">
@@ -117,7 +117,7 @@ export const ProductForm = ({
                       </Button>
                     </div>
                   </div>
-                </Field>
+                </Field> */}
                 <Field>
                   <FieldLabel>Categoría</FieldLabel>
                   <NativeSelect

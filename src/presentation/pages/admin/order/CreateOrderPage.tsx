@@ -31,9 +31,9 @@ const CreateOrderPage = () => {
   const removeProduct = useCartStore((state) => state.removeProduct);
   const clearCart = useCartStore((state) => state.clearCart);
 
-  const [selectedCustomer, setSelectedCustomer] = useState<
-    Customer | null
-  >(null);
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
+    null,
+  );
 
   const [note, setNote] = useState('');
 
@@ -78,6 +78,7 @@ const CreateOrderPage = () => {
         productId: item.productId,
         quantity: item.quantity,
       })),
+      note,
     };
 
     await mutation.mutateAsync(payload, {

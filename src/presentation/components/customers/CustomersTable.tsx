@@ -52,7 +52,7 @@ export const CustomersTable = ({ customers }: Props) => {
                 {customer.displayName}
               </Link>
             </TableCell>
-            <TableCell>{customer.phone}</TableCell>
+            <TableCell>{customer.phone || 'S/N'}</TableCell>
             <TableCell>
               <span>{Formatter.dateTime(customer.createdAt)}</span>
             </TableCell>

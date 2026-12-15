@@ -2,7 +2,6 @@ import { Save, Settings, Store, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -11,17 +10,10 @@ import {
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+
 import { AdminTitle } from '@/presentation/components/admin/AdminTitle';
 import { ProfileContent } from '@/presentation/components/settings/ProfileContent';
-import { Badge } from '@/components/ui/badge';
+
 import { SecurityPassContent } from '@/presentation/components/settings/SecurityPassContent';
 
 export const SettingsPage = () => {
@@ -34,7 +26,7 @@ export const SettingsPage = () => {
         <Tabs defaultValue="profile" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 bg-neutral-50">
             <TabsTrigger value="general">General</TabsTrigger>
-            <TabsTrigger value="locations">Sucursales</TabsTrigger>
+
             <TabsTrigger value="profile">Perfil</TabsTrigger>
             <TabsTrigger value="security">Seguridad</TabsTrigger>
           </TabsList>
@@ -100,60 +92,6 @@ export const SettingsPage = () => {
                     </Button>
                   </Field>
                 </FieldGroup>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* LocationsContent*/}
-          <TabsContent value="locations" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Todas las sucursales</CardTitle>
-                <CardAction>
-                  <Button size="sm" variant="outline">
-                    Agregar sucursal
-                  </Button>
-                </CardAction>
-              </CardHeader>
-
-              <CardContent className="pt-0">
-                <div className="border rounded-lg">
-                  <div className="p-2 flex items-center justify-between border-b">
-                    <div className="flex items-center gap-2">
-                      <Button size="sm" variant="secondary">
-                        Todo
-                      </Button>
-                      <Button size="sm" variant="ghost">
-                        Activo
-                      </Button>
-                      <Button size="sm" variant="ghost">
-                        Inactivo
-                      </Button>
-                    </div>
-                  </div>
-                  <Table>
-                    <TableHeader className="bg-muted/50">
-                      <TableRow>
-                        <TableHead className="text-muted-foreground">
-                          Sucursal
-                        </TableHead>
-                        <TableHead className="text-muted-foreground">
-                          Estado
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      <TableRow>
-                        <TableCell>Sucursal por defecto</TableCell>
-                        <TableCell>
-                          <Badge className="text-emerald-800 bg-emerald-200 dark:text-emerald-200 dark:bg-emerald-800/40">
-                            Activo
-                          </Badge>
-                        </TableCell>
-                      </TableRow>
-                    </TableBody>
-                  </Table>
-                </div>
               </CardContent>
             </Card>
           </TabsContent>

@@ -12,6 +12,7 @@ import {
 import { ProductStatusBadge } from './ProductStatusBadge';
 
 import type { Product } from '@/domain/entities/product.entity';
+import { Formatter } from '@/utils/formatter';
 
 interface Props {
   products: Product[];
@@ -75,7 +76,7 @@ export const ProductsTable = ({ products }: Props) => {
               </span>
             </TableCell>
             <TableCell>
-              {/* <span>{product.createdAt.toISOString().split('T')[0]}</span> */}
+              <span>{Formatter.date(product.createdAt)}</span>
             </TableCell>
           </TableRow>
         ))}
