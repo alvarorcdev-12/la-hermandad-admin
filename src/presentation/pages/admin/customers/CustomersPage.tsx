@@ -84,7 +84,7 @@ const CustomersPage = () => {
             <div className="p-2 flex items-center justify-between border-b">
               {/* SearchInput */}
               <DebouncedSearchInput
-                className="max-w-sm"
+                className="max-w-56 sm:max-w-sm"
                 placeholder="Buscar cliente"
                 onQueryChange={handleQueryChange}
               />

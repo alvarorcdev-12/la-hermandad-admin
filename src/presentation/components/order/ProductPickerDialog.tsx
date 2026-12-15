@@ -143,7 +143,7 @@ export const ProductPickerDialog = ({
             </SelectContent>
           </Select>
         </div>
-        <div className="border-t min-h-110">
+        <div className="border-t min-h-110 max-h-110">
           <Table>
             <TableHeader className="bg-muted/50">
               <TableRow>
@@ -241,10 +241,17 @@ export const ProductPickerDialog = ({
             </TableBody>
           </Table>
         </div>
-        {error && <p role="alert" className="px-4 text-destructive">{error}</p>}
+        {error && (
+          <p role="alert" className="px-4 text-destructive">
+            {error}
+          </p>
+        )}
         <DialogFooter className="m-0">
           <div className="flex flex-1 items-center justify-between">
-            <Button variant="outline" disabled={pending || selectedProducts.length === 0}>
+            <Button
+              variant="outline"
+              disabled={pending || selectedProducts.length === 0}
+            >
               {selectedProducts.length}/500 productos seleccionados
             </Button>
             <div className="flex items-center gap-3">
